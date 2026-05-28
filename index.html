@@ -1,1 +1,80 @@
-
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Lato',sans-serif;background:#0d0a1a;color:#fff;min-height:100vh;overflow-x:hidden}
+.stars{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.star{position:absolute;width:2px;height:2px;background:#fff;border-radius:50%;animation:twinkle var(--d) infinite ease-in-out alternate}
+@keyframes twinkle{from{opacity:0.1;transform:scale(0.8)}to{opacity:1;transform:scale(1.2)}}
+.petals-container{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;pointer-events:none;overflow:hidden}
+.petal{position:absolute;top:-30px;font-size:18px;animation:fall linear infinite;opacity:0.7}
+@keyframes fall{0%{transform:translateY(-30px) rotate(0deg);opacity:0.7}100%{transform:translateY(110vh) rotate(360deg);opacity:0.1}}
+.container{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:2rem 1.5rem 3rem;text-align:center}
+.heart-big{font-size:64px;animation:heartbeat 1.4s ease-in-out infinite;display:block;margin-bottom:0.5rem;filter:drop-shadow(0 0 20px #ff6b9d88)}
+@keyframes heartbeat{0%,100%{transform:scale(1)}14%{transform:scale(1.15)}28%{transform:scale(1)}42%{transform:scale(1.1)}70%{transform:scale(1)}}
+.name-title{font-family:'Playfair Display',serif;font-size:3rem;font-weight:600;background:linear-gradient(135deg,#ff6b9d,#ffb3cc,#ff6b9d);background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;animation:shimmer 3s linear infinite;margin-bottom:0.25rem}
+@keyframes shimmer{0%{background-position:0% 50%}100%{background-position:200% 50%}}
+.tagline{font-size:0.9rem;color:#ff6b9daa;letter-spacing:0.2em;text-transform:uppercase;margin-bottom:2.5rem;font-weight:300}
+.card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,107,157,0.2);border-radius:20px;padding:2rem;margin-bottom:1.5rem;backdrop-filter:blur(10px);transition:transform 0.3s ease,border-color 0.3s ease;animation:fadeUp 0.8s ease both}
+.card:hover{transform:translateY(-4px);border-color:rgba(255,107,157,0.5)}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.card-emoji{font-size:2rem;margin-bottom:0.75rem;display:block}
+.card-title{font-family:'Playfair Display',serif;font-size:1.3rem;color:#ffb3cc;margin-bottom:0.75rem;font-style:italic}
+.card-text{font-size:1rem;line-height:1.8;color:#e0d0d8;font-weight:300}
+.reasons-title{font-family:'Playfair Display',serif;font-size:1.5rem;color:#ff6b9d;margin-bottom:1.25rem}
+.reason-item{display:flex;align-items:flex-start;gap:12px;background:rgba(255,107,157,0.05);border:1px solid rgba(255,107,157,0.15);border-radius:12px;padding:0.9rem 1.1rem;margin-bottom:0.75rem;text-align:left;transition:background 0.3s ease}
+.reason-item:hover{background:rgba(255,107,157,0.1)}
+.reason-icon{font-size:1.2rem;flex-shrink:0;margin-top:2px}
+.reason-text{font-size:0.95rem;color:#d0c0cc;line-height:1.6;font-weight:300}
+.btn-main{display:inline-block;background:linear-gradient(135deg,#ff6b9d,#c94b8c);color:white;border:none;padding:1rem 2.5rem;border-radius:50px;font-size:1.05rem;font-family:'Lato',sans-serif;cursor:pointer;letter-spacing:0.05em;transition:all 0.3s ease;box-shadow:0 8px 30px rgba(255,107,157,0.35);margin-bottom:1rem}
+.btn-main:hover{transform:translateY(-3px) scale(1.04);box-shadow:0 12px 40px rgba(255,107,157,0.5)}
+.response-box{display:none;background:rgba(255,107,157,0.08);border:1px solid rgba(255,107,157,0.3);border-radius:16px;padding:1.5rem;margin-top:1rem}
+.response-box.show{display:block}
+.response-text{font-family:'Playfair Display',serif;font-size:1.1rem;color:#ffb3cc;font-style:italic;line-height:1.7}
+.footer-heart{margin-top:2rem;color:#ff6b9d66;font-size:0.8rem;letter-spacing:0.15em;font-weight:300}
+.divider{width:60px;height:1px;background:linear-gradient(90deg,transparent,#ff6b9d,transparent);margin:1.5rem auto}
+</style>
+</head>
+<body>
+<div class="stars" id="stars"></div>
+<div class="petals-container" id="petals"></div>
+<div class="container">
+  <span class="heart-big">💗</span>
+  <h1 class="name-title">Izumi</h1>
+  <p class="tagline">Ek dil se, tere liye</p>
+  <div class="card">
+    <span class="card-emoji">🌸</span>
+    <h2 class="card-title">Mujhe maaf kar do...</h2>
+    <p class="card-text">Izumi, main jaanta hoon ki maine tujhe hurt kiya. Jo bhi hua, uske liye dil se maafi maangta hoon. Teri naraazgi meri galti ki wajah se hai, aur main woh galti ek baar phir kabhi nahi karoonga.</p>
+  </div>
+  <div class="card">
+    <span class="card-emoji">✨</span>
+    <h2 class="card-title">Tu mere liye khaas kyun hai</h2>
+    <p class="card-text">Teri muskan mera din bana deti hai. Teri awaz mein itna pyaar hai ki sab kuch thik lagta hai. Tu sirf ek insaan nahi — tu meri duniya ka sabse sundar hissa hai.</p>
+  </div>
+  <div class="reasons-section">
+    <h2 class="reasons-title">💌 Kuch sachchi baatein...</h2>
+    <div class="reason-item"><span class="reason-icon">🌙</span><p class="reason-text">Tere bina har lamha adhoora lagta hai, chahe din ho ya raat.</p></div>
+    <div class="reason-item"><span class="reason-icon">🎯</span><p class="reason-text">Maine galti ki — yeh mujhe pata hai. Aur main sudhar kar dikhaoonga.</p></div>
+    <div class="reason-item"><span class="reason-icon">🌺</span><p class="reason-text">Teri khushi meri zimmedari hai, aur main hamesha isko nibhaonga.</p></div>
+    <div class="reason-item"><span class="reason-icon">💫</span><p class="reason-text">Tu naraaz ho toh bhi, mera pyaar tere liye kam nahi hota — aur kabhi hoga bhi nahi.</p></div>
+  </div>
+  <div class="divider"></div>
+  <button class="btn-main" onclick="document.getElementById('responseBox').classList.add('show');document.getElementById('responseBox').scrollIntoView({behavior:'smooth',block:'center'})">💝 Izumi, maaf kar de mujhe?</button>
+  <div class="response-box" id="responseBox">
+    <p class="response-text">"Agar tune yahan tak padha, toh shayad tera dil bhi maan raha hai... Main wada karta hoon — teri naraazgi meri aakhri galti ki saza hai, aage sirf khushi dene ki koshish rahegi. 🌸"</p>
+  </div>
+  <p class="footer-heart">✦ &nbsp; tere liye, hamesha &nbsp; ✦</p>
+</div>
+<script>
+const s=document.getElementById('stars');
+for(let i=0;i<80;i++){const el=document.createElement('div');el.className='star';el.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;--d:${1.5+Math.random()*3}s;animation-delay:${Math.random()*3}s;opacity:${0.3+Math.random()*0.7}`;s.appendChild(el);}
+const p=document.getElementById('petals');
+const em=['🌸','🌺','💮','🌷'];
+for(let i=0;i<14;i++){const el=document.createElement('div');el.className='petal';el.textContent=em[Math.floor(Math.random()*em.length)];const d=6+Math.random()*10;el.style.cssText=`left:${Math.random()*100}%;animation-duration:${d}s;animation-delay:${Math.random()*d}s;font-size:${14+Math.random()*12}px`;p.appendChild(el);}
+</script>
+</body>
+</html>
